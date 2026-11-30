@@ -14,7 +14,7 @@
 //                              night-spiral.mp3, before-snap.mp3 (any audio extension works)
 //   Secret   STRIPE_KEY        Stripe restricted LIVE key (rk_live_...), permission: Checkout Sessions = Read
 //   Secret   STRIPE_TEST_KEY   Stripe restricted TEST key (rk_test_...), same permission. Used for test purchases.
-//   Optional ALLOWED_ORIGIN    defaults to the two backtobreath.net.au addresses
+//   Optional ALLOWED_ORIGIN    defaults to the two backtobreath.net.au addresses plus the test preview site
 //   Optional FLODESK_API_KEY + SEGMENT_AUDIO_BUYERS: adds each buyer to that Flodesk segment with custom fields
 //            audio_link (their thank you page, which keeps working) and audio_bought, so a Flodesk workflow can email it.
 
@@ -57,7 +57,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
-    const allowed = (env.ALLOWED_ORIGIN || "https://backtobreath.net.au,https://www.backtobreath.net.au").split(",").map((s) => s.trim());
+    const allowed = (env.ALLOWED_ORIGIN || "https://backtobreath.net.au,https://www.backtobreath.net.au,https://claude-project-thread-qv89t9-website-august-2026.lucinesetian.workers.dev").split(",").map((s) => s.trim());
     const cors = { "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : allowed[0], "Vary": "Origin" };
     const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors } });
 
