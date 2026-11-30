@@ -15,6 +15,8 @@
 //   Secret   STRIPE_KEY        Stripe restricted LIVE key (rk_live_...), permission: Checkout Sessions = Read
 //   Secret   STRIPE_TEST_KEY   Stripe restricted TEST key (rk_test_...), same permission. Used for test purchases.
 //   Optional ALLOWED_ORIGIN    defaults to the two backtobreath.net.au addresses
+//   Optional FLODESK_API_KEY + SEGMENT_AUDIO_BUYERS: adds each buyer to that Flodesk segment with custom fields
+//            audio_link (their thank you page, which keeps working) and audio_bought, so a Flodesk workflow can email it.
 
 const AUDIOS = {
   "too-much":     { title: "When everything is too much",          match: /too\s*much|sensory/i },
@@ -52,7 +54,7 @@ export function audiosFor(names) {
 const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", wav: "audio/wav", ogg: "audio/ogg" };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
     const allowed = (env.ALLOWED_ORIGIN || "https://backtobreath.net.au,https://www.backtobreath.net.au").split(",").map((s) => s.trim());
@@ -89,6 +91,14 @@ export default {
         items.push({ id: k, title: AUDIOS[k].title, play: base + k + q, download: base + k + q + "&dl=1" });
       }
       const first = (s.customer_details?.name || "").trim().split(/\s+/)[0] || "";
+      const email = (s.customer_details?.email || "").trim().toLowerCase();
+      if (email && env.FLODESK_API_KEY && env.SEGMENT_AUDIO_BUYERS) {
+        const link = "https://www.backtobreath.net.au/thanks?session_id=" + sid;
+        const body = { email, first_name: first, segment_ids: [env.SEGMENT_AUDIO_BUYERS], custom_fields: { audio_link: link, audio_bought: keys.map((k) => AUDIOS[k].title).join(", ") } };
+        const send = () => fetch("https://api.flodesk.com/v1/subscribers", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Basic " + btoa(env.FLODESK_API_KEY + ":"), "User-Agent": "Back to Breath shop (backtobreath.net.au)" }, body: JSON.stringify(body) });
+        const job = send().then((r) => { if (!r.ok) { delete body.custom_fields; return send(); } }).catch(() => {});
+        if (ctx && ctx.waitUntil) ctx.waitUntil(job);
+      }
       return json({ ok: true, test, name: first.slice(0, 40), items });
     }
 
