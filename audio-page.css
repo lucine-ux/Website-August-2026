@@ -1,0 +1,68 @@
+/* Deep Reset audio sales pages (audio-*.html, deep-reset-audios.html). Colours and fonts come from brand.css */
+.ap { padding-top: 72px; }
+.ap h1, .ap h2 { font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; color: var(--ink); }
+.ap h1 em, .ap h2 em { font-style: normal; color: var(--plum); }
+.ap-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.ap-narrow { max-width: 680px; }
+.ap section, .ap-hero { padding: clamp(56px, 8vw, 96px) 0; }
+.ap h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin-bottom: 22px; }
+.ap p { font-size: 1.1rem; line-height: 1.65; color: var(--ink-soft); }
+
+.ap-hero { background: var(--cream); }
+.ap-hero__grid { display: grid; gap: 36px; align-items: center; }
+.ap-cover img { width: 100%; max-width: 300px; margin: 0 auto; border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(59,31,74,0.45); display: block; }
+.ap-hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); }
+.ap-lead { margin-top: 20px; font-size: 1.2rem !important; }
+.ap-price { margin-top: 22px; color: var(--ink) !important; }
+.ap-price strong { font-family: var(--font-heading); font-size: 1.6rem; color: var(--ink); margin-right: 4px; }
+.ap-price s { color: var(--ink-soft); margin-right: 4px; }
+.ap-buy { margin-top: 18px; min-height: 56px; padding: 16px 34px; font-size: 1.05rem; display: inline-flex; align-items: center; justify-content: center; }
+.ap-small { margin-top: 12px; font-size: 0.95rem !important; }
+@media (min-width: 860px) { .ap-hero__grid { grid-template-columns: 5fr 6fr; gap: 64px; } .ap-cover img { max-width: none; } }
+@media (max-width: 520px) { .ap-buy { width: 100%; } }
+
+.ap-story { background: var(--cream-deep); }
+.ap-story p { font-size: 1.25rem; color: var(--ink); }
+.ap-story p + p { margin-top: 18px; }
+
+.ap-inside { background: var(--lilac); }
+.ap-inside p { color: var(--ink); }
+.ap-inside p + p { margin-top: 14px; }
+.ap-forif { background: var(--cream); }
+.ap-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.ap-list li { position: relative; padding-left: 1.7em; font-size: 1.1rem; line-height: 1.55; color: var(--ink); }
+.ap-list li::before { content: "\2192"; position: absolute; left: 0; color: var(--plum); font-weight: 700; }
+.ap-note { margin-top: 24px; font-weight: 500; color: var(--ink) !important; }
+
+.ap-quotes { background: var(--deep); }
+.ap-quotes h2 { color: var(--cream); max-width: 18em; }
+.ap-quotes h2 em { color: var(--lilac); }
+.ap-quotes__grid { display: grid; gap: 18px; }
+.ap-quotes blockquote { margin: 0; background: rgba(247,241,230,0.07); border: 1.5px solid rgba(247,241,230,0.18); border-radius: 20px; padding: 26px 24px; }
+.ap-quotes blockquote p { color: var(--cream); font-size: 1.08rem; }
+.ap-quotes cite { display: block; margin-top: 14px; font-style: normal; font-weight: 700; color: var(--lilac); }
+@media (min-width: 860px) { .ap-quotes__grid { grid-template-columns: repeat(2, 1fr); } }
+
+.ap-listen { background: var(--cream); }
+.ap-listen__grid { display: grid; gap: 36px; align-items: center; }
+.ap-listen figure img { width: 100%; border-radius: 20px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 50%; }
+@media (min-width: 860px) { .ap-listen__grid { grid-template-columns: 5fr 6fr; gap: 64px; } }
+@media (max-width: 859px) { .ap-listen figure { max-width: 420px; } }
+
+.ap-buybox { background: var(--cream-deep); text-align: center; }
+.ap-buybox .ap-narrow { margin: 0 auto; }
+.ap-buybox p { margin-top: 6px; }
+
+.ap-bundle { background: var(--cream); text-align: center; }
+.ap-bundle .ap-narrow { margin: 0 auto; }
+.ap-bundle h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.ap-link { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--plum); font-size: 1.1rem; padding: 8px 0; }
+
+.ap-five { background: var(--cream-deep); }
+.ap-cards { display: grid; gap: 16px; }
+.ap-card { display: grid; grid-template-columns: 84px 1fr; gap: 18px; align-items: center; background: var(--white); border-radius: 18px; padding: 14px; text-decoration: none; color: var(--ink-soft); line-height: 1.5; transition: transform .2s; }
+.ap-card:hover { transform: translateY(-2px); }
+.ap-card img { width: 84px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+.ap-card strong { font-family: var(--font-heading); font-size: 1.2rem; color: var(--ink); }
+.ap-card__mins { font-size: 0.9rem; color: var(--plum); font-weight: 700; margin-left: 6px; }
+@media (min-width: 860px) { .ap-cards { grid-template-columns: repeat(2, 1fr); } }
