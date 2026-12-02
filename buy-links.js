@@ -1,5 +1,6 @@
 /* Stripe Payment Links for the Deep Reset audios (live, USD, tax included).
-   While a link is empty, its button keeps going to Stan, so nothing breaks.
+   Each buy button also has its Stripe link written straight into the page (Stan closes 28 Dec 2026),
+   so if you change a link here, change the href on that audio page too.
    After changing this file, bump the ?v= number where pages load buy-links.js. */
 window.BTB_BUY = {
   "bundle":       "https://buy.stripe.com/5kQ5kD2yK5d32eSfIU0Ba0f",
