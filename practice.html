@@ -81,8 +81,6 @@
     .scale button[aria-pressed="true"] { background: var(--lilac); color: var(--deep); border-color: var(--lilac); }
     .scale-ends { display: flex; justify-content: space-between; font-size: 15px; color: rgba(247,241,230,0.82); margin-top: 8px; }
 
-    .drive-player { margin-top: 44px; border-radius: 20px; overflow: hidden; background: rgba(247,241,230,0.07); }
-    .drive-player iframe { display: block; width: 100%; height: 140px; border: 0; }
     .after-link { color: var(--lilac); font-weight: 600; }
     .lede { font-size: 1.1rem; color: rgba(247,241,230,0.9); margin-top: 14px; max-width: 32em; }
     .player { margin-top: 44px; display: flex; align-items: center; gap: 18px; background: rgba(247,241,230,0.07); border: 1.5px solid rgba(247,241,230,0.18); border-radius: 24px; padding: 18px; }
@@ -191,11 +189,19 @@
         <div class="scale-ends"><span>1 calm</span><span>10 can't sit still</span></div>
       </div>
 
-      <div class="drive-player">
-        <iframe src="https://drive.google.com/file/d/1xyuZh-6b2B-WF9UFFhZUN6LaAbDQAAtw/preview" title="Free breath practice with Lucine" allow="autoplay" loading="lazy"></iframe>
+      <div class="player" id="player">
+        <button type="button" class="play" id="playBtn" aria-label="Play the practice">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+        </button>
+        <div class="track">
+          <strong>Breath practice with Lucine</strong>
+          <input type="range" id="seek" min="0" max="1200" value="0" step="1" aria-label="Where you are in the practice" />
+          <div class="times"><span id="cur">0:00</span><span id="dur">20:00</span></div>
+        </div>
       </div>
-      <p class="start-note" id="audioNote">Press play, put your phone down and close your eyes. Keep your screen on so it doesn't stop.</p>
-      <p class="start-note">Audio not playing? <a href="https://drive.google.com/file/d/1xyuZh-6b2B-WF9UFFhZUN6LaAbDQAAtw/view" target="_blank" rel="noopener" class="after-link" id="driveLink">Open it here</a> instead.</p>
+      <p class="start-note" id="audioNote">Press play, put your phone down and close your eyes. It keeps playing if your screen turns off.</p>
+      <audio id="audio" preload="metadata" src="audio/breath-taster.mp3" controlslist="nodownload"></audio>
       <p class="start-note"><a href="#after" class="after-link" id="doneLink">I'm done, take me to the check in</a></p>
     </div>
   </section>
@@ -288,7 +294,28 @@
   }
 
   $('doneLink').addEventListener('click', function (e) { e.preventDefault(); showAfter(); });
-  $('driveLink').addEventListener('click', function () { track('practice_open_drive'); });
+  // Audio player
+  var audio = $('audio'), player = $('player'), seek = $('seek'), started = false, done = false, dragging = false;
+  function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  audio.addEventListener('loadedmetadata', function () { if (isFinite(audio.duration)) { seek.max = Math.floor(audio.duration); $('dur').textContent = fmt(audio.duration); } });
+  audio.addEventListener('timeupdate', function () {
+    if (!dragging) seek.value = Math.floor(audio.currentTime);
+    $('cur').textContent = fmt(audio.currentTime);
+    if (!done && audio.duration && audio.currentTime / audio.duration > 0.9) { done = true; track('practice_complete', { before: state.before || 0 }); }
+  });
+  audio.addEventListener('play', function () {
+    player.classList.add('playing'); $('playBtn').setAttribute('aria-label', 'Pause the practice');
+    if (!started) { started = true; track('practice_start', { before: state.before || 0 }); }
+  });
+  audio.addEventListener('pause', function () { player.classList.remove('playing'); $('playBtn').setAttribute('aria-label', 'Play the practice'); });
+  audio.addEventListener('ended', function () { showAfter(); });
+  audio.addEventListener('error', function () { $('audioNote').textContent = 'The recording is on its way. Check back soon 💛'; });
+  $('playBtn').addEventListener('click', function () { if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } else audio.pause(); });
+  seek.addEventListener('input', function () { dragging = true; $('cur').textContent = fmt(seek.value); });
+  seek.addEventListener('change', function () { audio.currentTime = +seek.value; dragging = false; });
+  if ('mediaSession' in navigator) {
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Breath practice with Lucine', artist: 'Back to Breath' }); } catch (e) {}
+  }
   $('ctaBtn').addEventListener('click', function () { track('practice_cta', { to: 'adhdecompress' }); });
 })();
 </script>
