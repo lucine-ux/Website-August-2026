@@ -31,7 +31,7 @@
   </script>
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="audio-page.css?v=1" />
+  <link rel="stylesheet" href="audio-page.css?v=2" />
   <link rel="stylesheet" href="brand.css" />
 </head>
 <body>
@@ -70,6 +70,17 @@
       <p class="ap-price"><strong>US$37</strong> · 30 minute audio · yours to keep</p>
       <a class="btn btn--primary ap-buy" href="https://buy.stripe.com/14A9ATehs34V5r468k0Ba0h" data-buy="burnout">Get my burnout reset</a>
       <p class="ap-small">Instant access after you pay. Play it on the page or download it.</p>
+      <div class="ap-sample" data-sample="audio/samples/burnout.mp3" data-item="burnout">
+        <button type="button" class="ap-sample__play" aria-label="Play a 1 minute sample">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+        </button>
+        <div class="ap-sample__track">
+          <strong>Hear a minute first</strong>
+          <div class="ap-sample__bar"><span></span></div>
+          <div class="ap-sample__times"><span data-cur>0:00</span><span data-dur>1:00</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -175,5 +186,6 @@
 
 <script src="buy-links.js?v=4"></script>
 <script src="site.js"></script>
+<script src="sample-player.js?v=1" defer></script>
 </body>
 </html>
