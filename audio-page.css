@@ -66,3 +66,22 @@
 .ap-card strong { font-family: var(--font-heading); font-size: 1.2rem; color: var(--ink); }
 .ap-card__mins { font-size: 0.9rem; color: var(--plum); font-weight: 700; margin-left: 6px; }
 @media (min-width: 860px) { .ap-cards { grid-template-columns: repeat(2, 1fr); } }
+
+/* 60 second sample player in the hero (sample-player.js) */
+.ap-sample { margin-top: 28px; display: flex; align-items: center; gap: 16px; background: var(--white, #fff); border: 1.5px solid var(--lilac); border-radius: 22px; padding: 14px 18px 14px 14px; max-width: 460px; }
+.ap-sample__play { flex-shrink: 0; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--plum); color: var(--cream); display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.ap-sample__play:hover { background: var(--deep); }
+.ap-sample__play svg { width: 26px; height: 26px; }
+.ap-sample__play .i-pause, .ap-sample.playing .i-play { display: none; }
+.ap-sample.playing .i-pause { display: block; }
+.ap-sample__track { flex: 1; min-width: 0; }
+.ap-sample__track strong { display: block; font-family: var(--font-heading); font-size: 1.05rem; color: var(--ink); margin-bottom: 6px; }
+.ap-sample__bar { height: 6px; border-radius: 6px; background: var(--lilac); overflow: hidden; }
+.ap-sample__bar span { display: block; height: 100%; width: 0; background: var(--plum); transition: width .25s linear; }
+.ap-sample__times { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.9rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* One real testimonial under the sample in the hero */
+.ap-hero-quote { margin: 26px 0 0; max-width: 460px; padding-left: 18px; border-left: 3px solid var(--lilac); }
+.ap-hero-quote blockquote { margin: 0; }
+.ap-hero-quote p { font-size: 1.02rem !important; line-height: 1.6; color: var(--ink) !important; }
+.ap-hero-quote figcaption { margin-top: 8px; font-weight: 700; color: var(--plum); font-size: 0.95rem; }
