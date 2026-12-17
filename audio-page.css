@@ -79,3 +79,9 @@
 .ap-sample__bar { height: 6px; border-radius: 6px; background: var(--lilac); overflow: hidden; }
 .ap-sample__bar span { display: block; height: 100%; width: 0; background: var(--plum); transition: width .25s linear; }
 .ap-sample__times { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.9rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* One real testimonial under the sample in the hero */
+.ap-hero-quote { margin: 26px 0 0; max-width: 460px; padding-left: 18px; border-left: 3px solid var(--lilac); }
+.ap-hero-quote blockquote { margin: 0; }
+.ap-hero-quote p { font-size: 1.02rem !important; line-height: 1.6; color: var(--ink) !important; }
+.ap-hero-quote figcaption { margin-top: 8px; font-weight: 700; color: var(--plum); font-size: 0.95rem; }
