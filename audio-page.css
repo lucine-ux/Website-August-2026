@@ -85,3 +85,15 @@
 .ap-hero-quote blockquote { margin: 0; }
 .ap-hero-quote p { font-size: 1.02rem !important; line-height: 1.6; color: var(--ink) !important; }
 .ap-hero-quote figcaption { margin-top: 8px; font-weight: 700; color: var(--plum); font-size: 0.95rem; }
+
+/* Phones: smaller cover so the price, buy button and sample sit nearer the top */
+@media (max-width: 859px) {
+  .ap-hero { padding-top: 28px; }
+  .ap-hero__grid { gap: 24px; }
+  .ap-cover img { max-width: 120px; }
+  .ap-hero__grid > div { display: flex; flex-direction: column; align-items: stretch; }
+  .ap-hero__grid > div > * { align-self: stretch; }
+  .ap-hero .ap-small { order: 1; }
+  .ap-hero .ap-hero-quote { order: 2; }
+  .ap-sample { margin-top: 20px; }
+}
