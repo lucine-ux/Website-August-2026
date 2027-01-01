@@ -8,3 +8,5 @@
   Access-Control-Allow-Origin: *
 /thanks*
   X-Robots-Tag: noindex
+/rewire-january*
+  X-Robots-Tag: noindex

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <title>Keep breathing with me: The Rewire | Back to Breath</title>
+  <!-- Private page for people who signed up for the 6 January 2027 session. Only linked from the Zoom chat and
+       their emails. Not in the menu, the sitemap or search. It closes itself on Wed 13 Jan 2027, 1pm Sydney. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Live breathwork for ADHD folks twice a week with Lucine Setian, with a debrief after every session." />
+  <meta property="og:title" content="Keep breathing with me: The Rewire" />
+  <meta property="og:description" content="Live breathwork for ADHD folks twice a week, with a debrief after every session." />
+  <meta property="og:image" content="https://www.backtobreath.net.au/images/og-image.jpg" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PH38435FVH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PH38435FVH');
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* The Rewire: page only additions. Colours and fonts come from brand.css */
+    .rw-times { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 6px; }
+    .rw-times li { font-weight: 600; color: var(--ink); }
+    .rw-times li span { font-weight: 400; color: var(--ink-soft); }
+    .rw-local { font-size: 0.95rem; color: var(--ink-soft); margin-top: 8px; }
+    .rw-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); gap: 20px; justify-content: center; margin: 36px 0 0; }
+    .rw-videos figure { margin: 0; }
+    .rw-videos video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; background: var(--deep); display: block; }
+    .rw-videos figcaption { margin-top: 10px; font-weight: 600; color: var(--cream); }
+    .rw-pull { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.2; color: var(--cream); max-width: 22em; margin: 0 auto; text-align: center; }
+    .rw-pull + cite { display: block; text-align: center; margin-top: 14px; color: var(--lilac); font-style: normal; }
+    .rw-steps { display: grid; gap: 0; max-width: 46em; margin-top: 32px; border-top: 1px solid var(--border); }
+    .rw-step { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 26px 0; border-bottom: 1px solid var(--border); }
+    .rw-step .n { font-family: var(--font-heading); font-weight: 800; font-size: 2.2rem; line-height: 1; color: var(--plum); }
+    .rw-step h3 { font-size: 1.3rem; margin: 2px 0 6px; }
+    .rw-step p { margin: 0; color: var(--ink-soft); }
+    .rw-step--key { background: var(--lilac); border-radius: 18px; padding: 26px 22px; border-bottom: 0; margin-top: 12px; }
+    .rw-step--key p { color: var(--ink); }
+    .rw-quotes { columns: 2 320px; column-gap: 22px; margin-top: 32px; }
+    .rw-quotes blockquote { break-inside: avoid; margin: 0 0 22px; padding: 26px 24px; background: #FFFCF7; border-radius: 18px; }
+    .rw-quotes blockquote:nth-child(3n+2) { background: var(--cream-deep); }
+    .rw-quotes blockquote:nth-child(3n) { background: var(--lilac); }
+    .rw-quotes p { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
+    .rw-quotes cite { font-style: normal; font-weight: 600; color: var(--plum); }
+    .rw-price { font-family: var(--font-heading); font-weight: 800; font-size: clamp(3rem, 8vw, 5.4rem); line-height: 1; color: var(--cream); letter-spacing: -0.03em; }
+    .rw-price small { font-size: 0.32em; font-weight: 600; color: var(--lilac); letter-spacing: 0; }
+    .rw-letter { max-width: 36em; }
+    .rw-letter p { font-size: 1.08rem; }
+    .rw-sign { font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem; color: var(--plum); margin-top: 8px; }
+    .ed-prose .btn { text-decoration: none; }
+    .rw-dm { margin-top: 16px; color: var(--ink-soft); font-size: 0.97rem; }
+    .rw-dm a { color: var(--plum); text-decoration: underline; }
+    .ed-section--plum .rw-dm, .ed-section--plum .rw-dm a { color: var(--lilac); }
+    .rw-creds { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding: 0; list-style: none; }
+    .rw-creds li { background: var(--lilac); color: var(--deep); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 0.93rem; }
+    .rw-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--deep); color: var(--cream); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 20px; transform: translateY(110%); transition: transform .3s ease; }
+    .rw-bar.on { transform: translateY(0); }
+    .rw-bar p { margin: 0; font-weight: 600; font-size: 0.97rem; }
+    .rw-bar p span { color: var(--lilac); font-weight: 400; }
+    .rw-bar .btn { padding: 11px 22px; white-space: nowrap; }
+    @media (max-width: 700px) {
+      .rw-videos { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .rw-step { grid-template-columns: 44px 1fr; gap: 12px; }
+      .rw-step .n { font-size: 1.7rem; }
+      .rw-bar p span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .rw-bar { transition: none; } }
+  
+    /* January page only */
+    [hidden] { display: none !important; }
+    .rj-was { color: var(--ink-soft); font-weight: 400; }
+    .rj-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; align-items: stretch; }
+    .rj-plan { background: var(--cream); color: var(--ink); border-radius: 24px; padding: clamp(26px, 4vw, 40px); display: flex; flex-direction: column; }
+    .rj-plan--gift { background: var(--lilac); }
+    .ed-section--plum .rj-plan h3 { color: var(--ink); font-size: 1.5rem; margin: 0 0 12px; }
+    .rj-plan .amt { font-family: var(--font-heading); font-weight: 800; font-size: clamp(2.6rem, 6vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; color: var(--deep); margin: 0; }
+    .rj-plan .amt small { font-size: 0.36em; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); }
+    .rj-plan .terms { margin: 10px 0 18px; color: var(--ink-soft); font-size: 1rem; }
+    .rj-plan ul { list-style: none; margin: 0 0 26px; padding: 0; flex: 1; }
+    .rj-plan li { padding: 11px 0; border-top: 1px solid var(--border); }
+    .rj-plan .btn { text-align: center; width: 100%; }
+    .rj-plan .alt { margin: 14px 0 0; font-size: 1rem; }
+    .rj-plan .alt a { color: var(--deep); font-weight: 700; text-decoration: underline; }
+    .rj-help { margin: 26px 0 0; font-size: 1.08rem; color: var(--cream); max-width: 40em; }
+    .rj-zones { width: 100%; max-width: 34em; border-collapse: collapse; margin-top: 22px; }
+    .rj-zones th, .rj-zones td { text-align: left; padding: 12px 10px 12px 0; border-bottom: 1px solid var(--border-dark); vertical-align: top; }
+    .rj-zones th { font-weight: 600; }
+    .rj-local { margin-top: 16px; font-weight: 600; color: var(--plum); }
+    .rj-closed { min-height: 70vh; display: flex; align-items: center; }
+    .ed-hero .rj-price { font-size: 1.15rem; color: var(--ink); margin: 18px 0 22px; }
+    @media (max-width: 760px) { .rj-plans { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="brand.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html" class="nav__logo"><img src="images/logo.png" alt="Back to Breath" /></a>
+    <ul class="nav__links" style="display:flex;">
+      <li data-rj-open><a href="#join" class="nav__cta">Join The Rewire</a></li>
+    </ul>
+  </nav>
+<main id="main" tabindex="-1">
+
+<!-- ===================== CLOSED (shows itself from Wed 13 Jan 2027, 1pm Sydney) ===================== -->
+<section class="ed-section rj-closed" data-rj-closed hidden>
+  <div class="ed-wrap"><div class="ed-prose">
+    <h1 class="ed-h2">This one has finished.</h1>
+    <p>The US$147 price and the replay were up for 7 days, and they came down on Wednesday 13 January.</p>
+    <p>You can still breathe with me. The Rewire is open all year at US$179 a month, and you can cancel any time. Or play my free practice first and see how it feels.</p>
+    <p class="ed-cta"><a class="btn btn--primary" href="rewire.html" style="margin-right:18px;">See The Rewire</a> <a class="btn btn--text" href="practice.html">Play the free practice</a></p>
+    <p>Stuck halfway through joining? Email me at <a href="mailto:lucine@backtobreath.net.au">lucine@backtobreath.net.au</a>.</p>
+    <p class="rw-sign">Lucine 💛</p>
+  </div></div>
+</section>
+
+<div data-rj-open>
+<!-- ===================== HERO ===================== -->
+<header class="ed-hero">
+  <div class="ed-wrap ed-hero__grid">
+    <div>
+      <p class="ed-kicker keep">For everyone who signed up for 6 January</p>
+      <h1>Would you like to <em>keep breathing</em> with me?</h1>
+      <p class="ed-lead">One session gives you a taste. The Rewire is where we do it every week. You set an intention, lie down, breathe, and then I help you make sense of what came up. It's a small group of people who get it, so you don't have to explain yourself.</p>
+      <p class="rj-price"><strong>US$147 a month</strong> <span class="rj-was">(normally US$179). It stays US$147 for as long as you're a member.</span></p>
+      <div class="ed-hero__actions">
+        <a class="btn btn--primary" href="#join">See the two ways to join</a>
+        <a class="btn btn--text" href="#week">What a week looks like</a>
+      </div>
+      <p class="ed-hero__note">Open until Tuesday 12 January, 9pm New York time. That's Wednesday 13 January, 1pm in Sydney. <span class="rj-deadline"></span></p>
+    </div>
+    <figure>
+      <img src="images/lucine-portrait.jpg" alt="Lucine sitting on the floor of her breathwork studio, smiling" style="object-position:center 30%;" />
+    </figure>
+  </div>
+</header>
+
+<!-- ===================== RECOGNITION ===================== -->
+<section class="ed-section ed-section--warm">
+  <div class="ed-wrap">
+    <div class="ed-prose">
+      <h2 class="ed-h2">It's never the <em>small thing.</em> It's the full cup.</h2>
+      <p>Someone asks what's for dinner and you lose it. Ten minutes later you feel awful, because it was only dinner.</p>
+      <p>The dinner question was the last drop. Your cup was filling all day. The email you reread six times. The noise. The effort of looking like you were fine.</p>
+      <p>Every time you breathe like we did on 6 January, a bit tips out. Then the week fills it back up. That's just life with an ADHD brain. So we tip some out every week, and that's often where things start to shift.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROOF: JO ===================== -->
+<section class="ed-section ed-section--plum" aria-label="What Jo noticed">
+  <div class="ed-wrap">
+    <p class="rw-pull">"After the three weeks I'd say I've slowed down and am more aware of the choices that I'm making and am spotting the old patterns. I feel like my capacity is coming back."</p>
+    <cite>Jo, who came to a free session first, then did three weeks with me</cite>
+  </div>
+</section>
+
+<!-- ===================== A WEEK INSIDE ===================== -->
+<section class="ed-section" id="week">
+  <div class="ed-wrap">
+    <h2 class="ed-h2" style="max-width:16em;">What a normal week looks like.</h2>
+    <div class="rw-steps">
+      <div class="rw-step"><div class="n">1</div><div><h3>Come to a live</h3><p>There are two a week on Zoom. We set an intention, then you lie down with your eyes closed and breathe to music for about 40 minutes. Your mind can wander as much as it likes.</p></div></div>
+      <div class="rw-step rw-step--key"><div class="n">2</div><div><h3>Stay for the debrief</h3><p>This is the real key, and it's the part you can't get from a video. You tell me what came up, a buzz in your hands, an old memory, nothing at all, and I help you link it to the thing you want to change. Or you just listen. Camera off is fine.</p></div></div>
+      <div class="rw-step"><div class="n">3</div><div><h3>Missed it? Press play</h3><p>Every session is recorded. One live and one replay a week is plenty. Some weeks you'll only do one, and that still counts.</p></div></div>
+      <div class="rw-step"><div class="n">4</div><div><h3>Ask me things in between</h3><p>We have a private group on an app called Heartbeat. There's a monthly workshop too, and a library of the old ones.</p></div></div>
+    </div>
+
+    <h3 style="font-size:1.5rem;margin:48px 0 0;">The live times where you are</h3>
+    <table class="rj-zones">
+      <thead><tr><th scope="col">Where</th><th scope="col">First live</th><th scope="col">Second live</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sydney</th><td>Monday 6am</td><td>Wednesday 5pm</td></tr>
+        <tr><th scope="row">New York</th><td>Sunday 2pm</td><td>Wednesday 1am</td></tr>
+        <tr><th scope="row">Los Angeles</th><td>Sunday 11am</td><td>Tuesday 10pm</td></tr>
+        <tr><th scope="row">London</th><td>Sunday 7pm</td><td>Wednesday 6am</td></tr>
+      </tbody>
+    </table>
+    <p class="rj-local" id="rjLocal" hidden></p>
+    <p class="rw-local">In New York that second one is the middle of the night. So you'd come live on Sunday and use the replay for Wednesday. Times move by an hour when the clocks change.</p>
+  </div>
+</section>
+
+<!-- ===================== PRICE ===================== -->
+<section class="ed-section ed-section--plum" id="join">
+  <div class="ed-wrap">
+    <h2 class="ed-h2" style="max-width:14em;">Two ways to join.</h2>
+    <div class="rj-plans">
+      <div class="rj-plan">
+        <h3>Month to month</h3>
+        <p class="amt">US$147 <small>a month</small></p>
+        <p class="terms">Normally US$179. Cancel any time.</p>
+        <ul>
+          <li>2 live breathwork sessions a week</li>
+          <li>A debrief after every session</li>
+          <li>Every replay, if you miss one</li>
+          <li>A monthly workshop and the workshop library</li>
+          <li>Our private group on Heartbeat</li>
+        </ul>
+        <a class="btn btn--primary" href="https://app.heartbeat.chat/backtobreath/invitation?code=J9573F" target="_blank" rel="noopener" data-rj-join="monthly">Join month to month</a>
+      </div>
+      <div class="rj-plan rj-plan--gift">
+        <h3>6 months, with a free one on one</h3>
+        <p class="amt">US$147 <small>a month</small></p>
+        <p class="terms">6 monthly payments, US$882 in total.</p>
+        <ul>
+          <li>Everything in month to month</li>
+          <li><strong>A free one on one with me, normally US$300.</strong> About 2 and a half hours on Zoom, just the two of us</li>
+          <li>We do it in your second or third month, once I know you a bit</li>
+          <li>Want to stay after 6 months? You keep the US$147 price</li>
+        </ul>
+        <a class="btn btn--primary" href="https://app.heartbeat.chat/backtobreath/invitation?code=F65JD5" target="_blank" rel="noopener" data-rj-join="six_months">Join for 6 months</a>
+        <p class="alt">Would you rather pay once? <a href="https://app.heartbeat.chat/backtobreath/invitation?code=6JE87J" target="_blank" rel="noopener" data-rj-join="six_months_upfront">Pay the US$882 in one go</a>. Same 6 months, same free one on one.</p>
+      </div>
+    </div>
+    <p class="rj-help" id="promise"><strong>My promise.</strong> Come to your first two sessions, live or replay. If it's not for you, email me within 14 days of joining and I'll give you your money back.</p>
+    <p class="rj-help"><strong>Not sure? Go month to month.</strong> It's a really good way to start.</p>
+    <p class="rw-dm">Both close on Tuesday 12 January at 9pm New York time (Wednesday 13 January, 1pm Sydney). After that The Rewire is US$179 a month.</p>
+  </div>
+</section>
+
+<!-- ===================== WHAT HAPPENS NEXT ===================== -->
+<section class="ed-section ed-section--warm">
+  <div class="ed-wrap">
+    <h2 class="ed-h2" style="max-width:16em;">What happens when you press join.</h2>
+    <div class="rw-steps">
+      <div class="rw-step"><div class="n">1</div><div><h3>A Heartbeat page opens</h3><p>That's the app where we meet, so you're in the right place. You pay there by card, through Stripe. It's in US dollars.</p></div></div>
+      <div class="rw-step"><div class="n">2</div><div><h3>You make your login</h3><p>Then you're in. The group, the replays and the workshop library are all there.</p></div></div>
+      <div class="rw-step"><div class="n">3</div><div><h3>You come to your first live</h3><p>The Zoom links are inside Heartbeat. Lie down, get a blanket, and that's it. You haven't missed anything and there's nothing to catch up on.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MEMBERS ===================== -->
+<section class="ed-section">
+  <div class="ed-wrap">
+    <h2 class="ed-h2" style="max-width:18em;">What it's like, in <em>their words.</em></h2>
+    <div class="rw-quotes">
+      <blockquote><p>"I know how to do this on my own. I don't know what it is, but the power of doing it in a group is just so huge for me."</p><cite>Roisín L., breathwork practitioner</cite></blockquote>
+      <blockquote><p>"My brain was silent for once."</p><cite>Mara L.</cite></blockquote>
+      <blockquote><p>"Breathwork. Sounds a little bit woowoo, but if you're asking me does it work? Yes. It does."</p><cite>Karyn B.</cite></blockquote>
+      <blockquote><p>"Lucine has a wonderful way of listening for hidden intentions, and surfacing what's really going on for you."</p><cite>Alexandra</cite></blockquote>
+      <blockquote><p>"Some sessions have brought vivid, immediate releases for me, while others unfolded more subtly over the days that followed. Regardless, I always leave feeling clearer and more at ease."</p><cite>Carmen</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="ed-section ed-section--warm">
+  <div class="ed-wrap">
+    <h2 class="ed-h2" style="margin-bottom:28px;">What people ask me</h2>
+    <div class="ed-faq">
+      <details><summary>What if I join and then don't show up?</summary><p>I have a folder of courses I never finished, so I get it. There's nothing to finish here and you can't fall behind. You lie down and breathe when you can. One live and one replay a week is plenty.</p></details>
+      <details><summary>What if I felt nothing in the session?</summary><p>That's ok. Some sessions are big and some are very quiet. Quiet ones still count, and it's worth telling me about in the debrief.</p></details>
+      <details><summary>I missed 6 January. Can I still join?</summary><p>Yes. Watch the replay first if you can. The link is in the email I sent you, and it's up until this page closes.</p></details>
+      <details><summary>Can I cancel?</summary><p>Month to month, yes, any time. Cancel in Heartbeat before your next billing date and you won't be charged again. The 6 months is 6 payments, or one payment if you'd rather get it done, so pick that one if you already know you want to stay a while. If life changes, email me and we'll talk.</p></details>
+      <details><summary>What if it's not for me?</summary><p>Come to your first two sessions, live or replay. If it's not for you, email me within 14 days of joining and I'll give you your money back. That's the same for month to month and for 6 months.</p></details>
+      <details><summary>When do I get my one on one?</summary><p>In your second or third month. I'll message you to pick a time. They start in mid February.</p></details>
+      <details><summary>Do I have to turn my camera on or talk?</summary><p>No. Most people turn their camera off, and lots of people just listen.</p></details>
+      <details><summary>Is it safe for me?</summary><p>It isn't right for everyone. If you're pregnant, or you have a heart condition, epilepsy, high blood pressure, glaucoma or a psychiatric diagnosis, email me before you join so we can talk it through.</p></details>
+      <details><summary>Is this therapy?</summary><p>No. It's breathwork, and it sits alongside therapy and medication. It isn't medical treatment or crisis support. If you're in crisis, please start with your doctor or a crisis line.</p></details>
+      <details><summary>Can I ask you something first?</summary><p>Please do. Email me at <a href="mailto:lucine@backtobreath.net.au" style="text-decoration:underline;">lucine@backtobreath.net.au</a>, or reply to any of my emails. I'll give you an honest answer, even if it's "not yet".</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CLOSING LETTER ===================== -->
+<section class="ed-section">
+  <div class="ed-wrap ed-split bio">
+    <figure class="bio__img"><img src="images/lucine-incense.jpg" alt="Lucine getting the room ready for a breathwork session" loading="lazy" /></figure>
+    <div class="ed-prose rw-letter">
+      <h2 class="ed-h2">If you could, you would.</h2>
+      <p>I say that a lot in sessions. When you can, you will.</p>
+      <p>I was diagnosed with ADHD at 37. It explained everything, and I was still struggling. Then somebody pointed me to breathwork, and after my first session I felt at peace in my body. I've been practising for 6 years now and I still book my own sessions, because I can't see my own stuff either.</p>
+      <p>So if now's not the time, that's completely fine. You came, and that counts.</p>
+      <p>But if part of you felt something, even a little, I'd love to keep going with you.</p>
+      <p class="rw-sign">Lucine 💛</p>
+      <p class="ed-cta"><a class="btn btn--primary" href="#join">See the two ways to join</a></p>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<div class="rw-bar" id="rwBar" aria-hidden="true">
+  <p>US$147 a month <span>until Tuesday 12 January, 9pm New York time</span></p>
+  <a class="btn btn--primary" href="#join" tabindex="-1">Join The Rewire</a>
+</div>
+
+<footer class="footer">
+    <div class="footer__single-row">
+      <a href="index.html" class="footer__brand"><img src="images/logo.png" alt="Back to Breath" /></a>
+      <div class="footer__logos-inline">
+        <img src="images/aba-member.png" alt="Australian Breathwork Association" />
+        <img src="images/ibf-member.jpg" alt="Member of the International Breathwork Foundation" />
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="adhdecompress.html">ADHDecompress</a>
+        <a href="adhd-capacity-program.html">Program waitlist</a>
+        <a href="retreat.html">Retreat waitlist</a>
+        <a href="breathwork-sydney.html">Breathwork in Sydney</a>
+        <a href="shop.html">Work with me</a>
+        <a href="blog.html">Writing</a>
+        <a href="contact.html">Contact</a>
+        <a href="audit.html" class="footer__nav--audit">Free audit</a>
+        <a href="https://auspicious-poetry-68204.myflodesk.com/fm5qvcum5r" target="_blank" rel="noopener">Newsletter</a>
+        <a href="rewire.html" class="footer__nav--cta">The Rewire</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>Back to Breath honours and acknowledges the Cammeraygal people, the Traditional Custodians of the land on which we breathe, live and work.</p>
+      <p>&copy; 2026 Back to Breath. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script src="site.js"></script>
+<script>
+  (function () {
+    // The offer closes Wed 13 Jan 2027, 1pm Sydney. The two Heartbeat offers stop at the same minute.
+    var CLOSES = new Date('2027-01-13T02:00:00Z');
+    var bar = document.getElementById('rwBar');
+    function setOpen() {
+      var open = Date.now() < CLOSES.getTime();
+      document.querySelectorAll('[data-rj-open]').forEach(function (el) { el.hidden = !open; });
+      document.querySelectorAll('[data-rj-closed]').forEach(function (el) { el.hidden = open; });
+      bar.hidden = !open;
+      return open;
+    }
+    setOpen();
+    var timer = setInterval(function () { if (!setOpen()) clearInterval(timer); }, 30000);
+
+    document.querySelectorAll('[data-rj-join]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.gtag) { try { gtag('event', 'rewire_january_join_click', { button: a.getAttribute('data-rj-join') }); } catch (e) {} }
+      });
+    });
+
+    // Show the deadline and the live times in the visitor's own time zone, unless the page already shows it
+    try {
+      var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      var shown = ['Australia/Sydney', 'Australia/Melbourne', 'Australia/Hobart', 'Australia/Canberra', 'America/New_York', 'America/Detroit', 'America/Toronto'];
+      var fmt = new Intl.DateTimeFormat('en-AU', { weekday: 'long', hour: 'numeric', minute: '2-digit', hour12: true });
+      var say = function (d) { return fmt.format(d).replace(',', '').replace(':00', '').replace(/\s?(am|pm)/i, function (m, p) { return p.toLowerCase(); }); };
+      if (zone && shown.indexOf(zone) < 0) {
+        document.querySelector('.rj-deadline').textContent = 'Where you are, that\'s ' + say(CLOSES) + '.';
+        var el = document.getElementById('rjLocal');
+        // Mon 11 Jan 2027 6am and Wed 13 Jan 2027 5pm, Sydney
+        el.textContent = 'On your clock, that\'s ' + say(new Date('2027-01-10T19:00:00Z')) + ' and ' + say(new Date('2027-01-13T06:00:00Z')) + '.';
+        el.hidden = false;
+      }
+    } catch (e) {}
+
+    var hero = document.querySelector('.ed-hero'), join = document.getElementById('join');
+    function tick() {
+      var r = join.getBoundingClientRect();
+      var on = hero.getBoundingClientRect().bottom < 0 && !(r.top < window.innerHeight && r.bottom > 0);
+      bar.classList.toggle('on', on);
+      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      bar.querySelector('a').tabIndex = on ? 0 : -1;
+    }
+    window.addEventListener('scroll', tick, { passive: true }); tick();
+  })();
+</script>
+</body>
+</html>

@@ -145,10 +145,13 @@
       <div class="post__wrap">
         <h2 id="cta-title">Ready to give your ADHD nervous system a real <em>reset?</em></h2>
         <p>Join the retreat waitlist to hear first about April 2027, and tell me whether you'd like a Sydney day or a weekend away.</p>
-        <p>Can't wait until April? Come to my free live breathwork session for ADHD folks on Wednesday 6 January, 1pm Sydney time, on Zoom. Can't make it live? Sign up anyway and the replay comes to your inbox.</p>
+        <p data-fs="before">Can't wait until April? Come to my free live breathwork session for ADHD folks on Wednesday 6 January, 1pm Sydney time, on Zoom. Can't make it live? Sign up anyway and the replay comes to your inbox.</p>
+        <p data-fs="replay" hidden>Can't wait until April? I ran a free live breathwork session for ADHD folks on 6 January, and the replay is up until Wednesday 13 January, 1pm Sydney time. Sign up and it comes to your inbox.</p>
         <div class="post__buttons">
           <a class="btn btn--primary" href="retreat.html#waitlist">Join the retreat waitlist</a>
-          <a class="btn btn--outline-white" href="index.html#free-session">Save my free spot</a>
+          <a class="btn btn--outline-white" href="index.html#free-session" data-fs="before">Save my free spot</a>
+          <a class="btn btn--outline-white" href="https://backtobreath.myflodesk.com/freebreath" target="_blank" rel="noopener" data-fs="replay" hidden>Send me the replay</a>
+          <a class="btn btn--outline-white" href="practice.html" data-fs="after" hidden>Play my free practice</a>
         </div>
       </div>
     </section>
@@ -204,6 +207,7 @@
       document.getElementById('navMobile').classList.remove('open');
     });
   </script>
+<script src="free-session.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

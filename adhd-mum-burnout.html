@@ -134,10 +134,13 @@
     <section class="post__cta" aria-labelledby="cta-title">
       <div class="post__wrap">
         <h2 id="cta-title">An ADHD mum running on <em>empty?</em> Come and breathe with me</h2>
-        <p>Come to my free live breathwork session for ADHD folks on Wednesday 6 January, 1pm Sydney time, on Zoom. Lie down, camera off is fine. Can't make it live? Sign up anyway and the replay comes to your inbox.</p>
+        <p data-fs="before">Come to my free live breathwork session for ADHD folks on Wednesday 6 January, 1pm Sydney time, on Zoom. Lie down, camera off is fine. Can't make it live? Sign up anyway and the replay comes to your inbox.</p>
+        <p data-fs="replay" hidden>I ran a free live breathwork session for ADHD folks on 6 January, and the replay is up until Wednesday 13 January, 1pm Sydney time. Sign up and it comes to your inbox.</p>
         <p>If you want to keep going, ADHDecompress is your first 2 weeks inside The Rewire, my live breathwork community, with a debrief after each session. It's $67 USD and your 2 weeks start the day you join.</p>
         <div class="post__buttons">
-          <a class="btn btn--primary" href="index.html#free-session">Save my free spot</a>
+          <a class="btn btn--primary" href="index.html#free-session" data-fs="before">Save my free spot</a>
+          <a class="btn btn--primary" href="https://backtobreath.myflodesk.com/freebreath" target="_blank" rel="noopener" data-fs="replay" hidden>Send me the replay</a>
+          <a class="btn btn--primary" href="practice.html" data-fs="after" hidden>Play my free practice</a>
           <a class="btn btn--outline-white" href="adhdecompress.html">See ADHDecompress</a>
         </div>
       </div>
@@ -195,6 +198,7 @@
       document.getElementById('navMobile').classList.remove('open');
     });
   </script>
+<script src="free-session.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
