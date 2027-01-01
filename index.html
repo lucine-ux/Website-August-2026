@@ -99,21 +99,32 @@
   </div>
 </section>
 
-<!-- ===================== FREE ADHD BREATHWORK SESSION (Wed 6 Jan 2027, remove after) ===================== -->
-<section class="free-session" id="free-session">
+<!-- ===================== FREE ADHD BREATHWORK SESSION (Wed 6 Jan 2027). Switches to the replay, then hides itself on 13 Jan: see free-session.js ===================== -->
+<section class="free-session" id="free-session" data-fs="live">
   <div class="ed-wrap free-session__grid">
     <div class="reveal">
       <h2><em>Free</em> ADHD breathwork session</h2>
       <p>A gentle, live breath with me to help your ADHD nervous system come down. A calm way to start 2027.</p>
       <p>You lie down, close your eyes and let your body do the work. No experience needed. Camera off is completely fine.</p>
-      <p class="free-session__soft">Can't make it live? Sign up anyway and the replay comes to your inbox.</p>
+      <p class="free-session__soft" data-fs="before">Can't make it live? Sign up anyway and the replay comes to your inbox.</p>
+      <p data-fs="replay" hidden>We did it live on Wednesday 6 January. The replay is up for 7 days, so find an hour, grab a blanket and press play.</p>
+      <p class="free-session__soft" style="font-size:.95rem;margin-top:14px;">Pregnant, or living with a heart condition, epilepsy, high blood pressure, glaucoma or a psychiatric diagnosis? Please <a href="contact.html" style="text-decoration:underline;">message me</a> before you breathe with me, so we can talk it through.</p>
     </div>
     <div class="free-session__when reveal">
+      <div data-fs="before">
       <p class="free-session__day">Wednesday 6&nbsp;January</p>
       <p class="free-session__time">1pm Sydney time</p>
       <p class="free-session__zones">That's Tuesday 5 January, 9pm in New York and 6pm in LA.</p>
       <a class="btn btn--primary" href="https://backtobreath.myflodesk.com/freebreath" target="_blank" rel="noopener">Save my free spot</a>
       <p class="free-session__online">Live online on Zoom, open to everyone</p>
+      </div>
+      <div data-fs="replay" hidden>
+        <p class="free-session__day">The replay is up</p>
+        <p class="free-session__time">Until Wednesday 13 January, 1pm Sydney time</p>
+        <p class="free-session__zones">That's Tuesday 12 January, 9pm in New York and 6pm in LA.</p>
+        <a class="btn btn--primary" href="https://backtobreath.myflodesk.com/freebreath" target="_blank" rel="noopener">Send me the replay</a>
+        <p class="free-session__online">It comes to your inbox</p>
+      </div>
     </div>
   </div>
 </section>
@@ -361,6 +372,7 @@
     </div>
   </footer>
 
+<script src="free-session.js"></script>
 <script src="site.js"></script>
 <script>
   function handleNewsletter(btn) {

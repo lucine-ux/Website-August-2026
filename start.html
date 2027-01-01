@@ -43,10 +43,11 @@
   <p class="intro">I help ADHD folks use breathwork so your body can finally come down.</p>
 
   <nav class="links" aria-label="Links">
-    <!-- FREE ADHD BREATHWORK SESSION (Wed 6 Jan 2027). Remove after 6 Jan. -->
-    <a class="link" href="https://backtobreath.myflodesk.com/freebreath" target="_blank" rel="noopener">
+    <!-- FREE ADHD BREATHWORK SESSION (Wed 6 Jan 2027). Switches to the replay, then hides itself on 13 Jan: see free-session.js -->
+    <a class="link" href="https://backtobreath.myflodesk.com/freebreath" target="_blank" rel="noopener" data-fs="live">
       <img src="images/lucine-setup.jpg" alt="" />
-      <div><strong>Free ADHD breathwork session, 6 Jan</strong><span>Live on Zoom, 1pm Sydney time. Replay if you can't make it</span></div>
+      <div data-fs="before"><strong>Free ADHD breathwork session, 6 Jan</strong><span>Live on Zoom, 1pm Sydney time. Replay if you can't make it</span></div>
+      <div data-fs="replay" hidden><strong>Free ADHD breathwork session: the replay</strong><span>Up until Wednesday 13 January, 1pm Sydney time</span></div>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
     <a class="link link--main" href="audit.html">
@@ -98,5 +99,6 @@
   </div>
   <img class="logo" src="images/logo.png" alt="Back to Breath" />
 </main>
+<script src="free-session.js"></script>
 </body>
 </html>
